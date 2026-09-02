@@ -19,7 +19,10 @@ const nunito = Nunito({
   display: "swap",
 });
 
-const SITE_URL = "https://chompy-candy.vercel.app";
+// Matches the Vercel project name (candy-brand-homepage), which is the domain
+// Vercel assigns by default. Confirm against the real production URL after the
+// first deploy — this only affects absolute URLs in the OG/Twitter tags.
+const SITE_URL = "https://candy-brand-homepage.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

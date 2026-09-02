@@ -1,27 +1,29 @@
-# CHOMPY — Candy Brand Homepage
+# CHOMPY — Little Bites of Happiness
 
-A single-page homepage for **CHOMPY**, a fictional small-batch candy brand — built as a
-front-end internship task. The brief asked for a homepage that looks like a real modern
-candy brand rather than a college project, so the work went into brand identity, motion
-and responsive craft rather than extra features.
+A playful, fully responsive candy-brand homepage, built as a web development internship
+assignment. CHOMPY is a fictional brand invented for the task: the brief asked for a
+homepage that reads like a real modern candy company rather than a college project, so the
+work went into brand identity, illustration, motion and responsive craft rather than extra
+features.
 
-**Live demo:** _add your Vercel URL here_
-**Repository:** _add your GitHub URL here_
+## Live Demo
 
----
+_Deployment pending — the Vercel URL will be added here once the project is deployed._
+
+## GitHub
+
+https://github.com/Iqbalmeerajohn/candy-brand-homepage
 
 ## Tech Stack
 
-| | |
-|---|---|
-| Framework | Next.js 16 (App Router) |
-| Language | TypeScript (strict, no `any`) |
-| UI | React 19 |
-| Styling | Tailwind CSS v4 (CSS-first `@theme` tokens) |
-| Motion | Framer Motion + CSS keyframes |
-| Icons | lucide-react |
-| Fonts | Fredoka + Nunito via `next/font/google` |
-| Hosting | Vercel |
+- **Next.js** 16 (App Router, statically prerendered)
+- **React** 19
+- **TypeScript** (strict, no `any`)
+- **Tailwind CSS** v4 (CSS-first `@theme` tokens)
+- **Framer Motion** (scroll reveal) + CSS keyframes (ambient motion)
+- **Lucide React** (icons)
+
+Fonts are Fredoka + Nunito, self-hosted via `next/font/google`. Deployed on Vercel.
 
 No backend, no database, no auth — the brief explicitly excluded them.
 
@@ -131,4 +133,5 @@ npx tsc --noEmit  # type check
 ## Notes
 
 CHOMPY is a fictional brand created for this task. Product names, prices, contact details and
-social profiles are invented; the social links point at placeholder handles.
+social profiles are invented. The social links point at each platform's home page rather
+than an invented handle that could belong to a real account.
