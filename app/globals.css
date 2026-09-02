@@ -34,6 +34,8 @@
   --color-lemon: #f59e0b;
   --color-lemon-ink: #a2560a;
   --color-lemon-tint: #fff4dd;
+  /* light enough to clear AA-large as a heading accent on brand-700 */
+  --color-lemon-light: #fde68a;
 
   --color-mint: #10b981;
   --color-mint-ink: #05715a;
@@ -108,6 +110,24 @@
   }
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hero entrance. Deliberately CSS rather than JS so the first screen ships no
+   JavaScript and paints on the first frame; the reduced-motion block below
+   collapses it to the final state. */
+.rise {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* ==========================================================================
    Base
    ========================================================================== */
@@ -127,8 +147,10 @@ body {
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  /* decorative candy sits outside the flow; never let it push the page sideways */
-  overflow-x: hidden;
+  /* Decorative candy bleeds past the viewport by design. `clip` rather than
+     `hidden` because `hidden` turns the body into a scroll container, which
+     breaks `scroll-padding-top` for the fixed navbar. */
+  overflow-x: clip;
 }
 
 h1,
