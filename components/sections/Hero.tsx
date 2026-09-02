@@ -114,7 +114,7 @@ export function Hero() {
                   the bear tip. Float lives on the wrapper and the wiggle on the
                   child, so the two transforms never fight over the same element. */}
               <div className="animate-float-slow absolute inset-[15%] z-10">
-                <GummyBear className="h-full w-full origin-[50%_72%] drop-shadow-[0_18px_28px_rgba(225,29,72,0.24)] group-hover:animate-wiggle" />
+                <GummyBear className="candy-idle-wiggle h-full w-full origin-[50%_72%] drop-shadow-[0_18px_28px_rgba(225,29,72,0.24)] group-hover:animate-wiggle" />
               </div>
 
               <RainbowPop
