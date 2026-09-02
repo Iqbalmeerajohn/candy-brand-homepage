@@ -50,20 +50,36 @@ export function Blob(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-/** Section divider: a gentle scalloped edge, like the rim of a candy wrapper. */
+const SCALLOP_VIEW_W = 1440;
+const SCALLOP_W = 120;
+const SCALLOP_BASE = 26;
+const SCALLOP_COUNT = SCALLOP_VIEW_W / SCALLOP_W;
+
+/**
+ * Section divider: a scalloped edge, like the rim of a candy wrapper.
+ *
+ * The path is generated rather than hand-written so it provably spans the full
+ * viewBox. A literal that comes up one scallop short leaves an unfilled strip
+ * at the right edge, which `preserveAspectRatio="none"` then stretches into a
+ * visible straight-edged gap. Every bump uses the same `q` so the scallops all
+ * rise; alternating `q`/`t` dips half of them below the baseline and reads as
+ * a wobble rather than a wrapper edge.
+ */
+const SCALLOP_PATH =
+  `M0 48V${SCALLOP_BASE}` +
+  `q${SCALLOP_W / 2} -${SCALLOP_BASE} ${SCALLOP_W} 0`.repeat(SCALLOP_COUNT) +
+  "V48Z";
+
 export function ScallopDivider({ className = "" }: { className?: string }) {
   return (
     <svg
       className={className}
-      viewBox="0 0 1440 48"
+      viewBox={`0 0 ${SCALLOP_VIEW_W} 48`}
       preserveAspectRatio="none"
       aria-hidden="true"
       focusable="false"
     >
-      <path
-        d="M0 48V20q60-20 120 0t120 0q60-20 120 0t120 0q60-20 120 0t120 0q60-20 120 0t120 0q60-20 120 0t120 0q60-20 120 0V48Z"
-        fill="currentColor"
-      />
+      <path d={SCALLOP_PATH} fill="currentColor" />
     </svg>
   );
 }
