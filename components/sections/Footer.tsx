@@ -51,12 +51,12 @@ export function Footer() {
             {/* explore */}
             <nav aria-label="Footer">
               <h2 className="text-eyebrow text-brand-400">Explore</h2>
-              <ul className="mt-5 flex flex-col gap-3">
+              <ul className="mt-4 flex flex-col gap-1">
                 {NAV_LINKS.map((link) => (
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      className="text-[0.95rem] font-semibold text-brand-200 transition-colors duration-200 hover:text-white"
+                      className="inline-block py-1.5 text-[0.95rem] font-semibold text-brand-200 transition-colors duration-200 hover:text-white"
                     >
                       {link.label}
                     </a>

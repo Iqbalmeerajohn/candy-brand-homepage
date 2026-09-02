@@ -54,7 +54,7 @@ export function ProductCard({ product }: { product: Product }) {
 
           <a
             href="#contact"
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[var(--tint)] px-4 py-2 text-sm font-extrabold text-[var(--flavour-ink)] transition-colors duration-200 hover:bg-[var(--accent)] hover:text-white"
+            className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full bg-[var(--tint)] px-4 py-2.5 text-sm font-extrabold text-[var(--flavour-ink)] transition-colors duration-200 hover:bg-[var(--accent)] hover:text-white"
           >
             Where to buy
             <ArrowRight

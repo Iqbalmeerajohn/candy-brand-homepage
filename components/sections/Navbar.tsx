@@ -95,7 +95,7 @@ export function Navbar() {
                   <a
                     href={link.href}
                     aria-current={isActive ? "true" : undefined}
-                    className={`relative rounded-full px-4 py-2 text-[0.95rem] font-bold transition-colors duration-200 ${
+                    className={`relative rounded-full px-4 py-2.5 text-[0.95rem] font-bold transition-colors duration-200 ${
                       isActive ? "text-brand-700" : "text-ink-soft hover:text-brand-600"
                     }`}
                   >
