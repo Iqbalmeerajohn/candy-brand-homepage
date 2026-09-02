@@ -16,7 +16,7 @@ export const BRAND = {
 export const FLAVOURS: Record<Flavour, FlavourTheme> = {
   berry: { tint: "#ffe4e6", accent: "#f43f5e", ink: "#9f1239" },
   grape: { tint: "#f6eaff", accent: "#a855f7", ink: "#6b21a8" },
-  caramel: { tint: "#fff4dd", accent: "#f59e0b", ink: "#a2560a" },
+  caramel: { tint: "#fdecc9", accent: "#f59e0b", ink: "#a2560a" },
   razz: { tint: "#e2f4fe", accent: "#38bdf8", ink: "#0369a1" },
   mint: { tint: "#e0fbf1", accent: "#10b981", ink: "#05715a" },
 };

@@ -144,31 +144,45 @@ export function RainbowPop(props: SVGProps<SVGSVGElement>) {
 /* Choco Cloud Bites                                                   */
 /* ------------------------------------------------------------------ */
 
+const CHOC = "#7c4526";
+const CHOC_DARK = "#5a3019";
+/** Warm ivory, deliberately lighter than the caramel card tint it sits on —
+ *  the two used to be the same hex, so the vanilla vanished into its own
+ *  background. The edge is a slightly larger copy drawn behind the fill, which
+ *  gives a clean outer contour without seams where the shapes overlap. */
+const CREAM = "#fffcf4";
+const CREAM_EDGE = "#efd6a4";
+
 export function ChocoCloud(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 200 200" role="img" {...props}>
-      <title>A fluffy marshmallow cloud dipped in chocolate</title>
+      <title>A fluffy vanilla marshmallow cloud dipped in milk chocolate</title>
       {/* chocolate underside */}
-      <circle cx={64} cy={126} r={32} fill="#7c4526" />
-      <circle cx={100} cy={112} r={41} fill="#7c4526" />
-      <circle cx={137} cy={128} r={29} fill="#7c4526" />
-      <rect x={32} y={122} width={136} height={44} rx={22} fill="#7c4526" />
+      <circle cx={64} cy={126} r={32} fill={CHOC} />
+      <circle cx={100} cy={112} r={41} fill={CHOC} />
+      <circle cx={137} cy={128} r={29} fill={CHOC} />
+      <rect x={32} y={122} width={136} height={44} rx={22} fill={CHOC} />
+      {/* soft ivory edge */}
+      <circle cx={66} cy={112} r={33} fill={CREAM_EDGE} />
+      <circle cx={100} cy={96} r={42} fill={CREAM_EDGE} />
+      <circle cx={136} cy={114} r={30} fill={CREAM_EDGE} />
+      <rect x={33} y={101} width={134} height={40} rx={20} fill={CREAM_EDGE} />
       {/* marshmallow cap */}
-      <circle cx={66} cy={112} r={30} fill="#fff4dd" />
-      <circle cx={100} cy={96} r={39} fill="#fff4dd" />
-      <circle cx={136} cy={114} r={27} fill="#fff4dd" />
-      <rect x={36} y={104} width={128} height={34} rx={17} fill="#fff4dd" />
+      <circle cx={66} cy={112} r={30} fill={CREAM} />
+      <circle cx={100} cy={96} r={39} fill={CREAM} />
+      <circle cx={136} cy={114} r={27} fill={CREAM} />
+      <rect x={36} y={104} width={128} height={34} rx={17} fill={CREAM} />
       {/* drizzle */}
       <path
         d="M60 128 q10 -14 20 -2 t20 -2 t20 2 t20 -4"
         fill="none"
-        stroke="#5a3019"
+        stroke={CHOC_DARK}
         strokeWidth={5}
         strokeLinecap="round"
         opacity={0.55}
       />
-      <ellipse cx={74} cy={86} rx={15} ry={9} fill="#ffffff" opacity={0.75} transform="rotate(-24 74 86)" />
-      <Face x={100} y={99} s={0.92} ink="#5a3019" blush="#f59e0b" />
+      <ellipse cx={74} cy={86} rx={15} ry={9} fill="#ffffff" opacity={0.8} transform="rotate(-24 74 86)" />
+      <Face x={100} y={99} s={0.92} ink={CHOC_DARK} blush="#f59e0b" />
     </svg>
   );
 }

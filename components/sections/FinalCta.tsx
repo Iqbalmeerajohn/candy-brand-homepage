@@ -23,8 +23,12 @@ export function FinalCta() {
             />
 
             {/* candy scenery */}
-            <RainbowPop className="animate-float-mid absolute -top-6 -left-8 h-32 w-32 opacity-90 sm:h-40 sm:w-40 lg:-top-4 lg:left-6" />
-            <ChocoCloud className="animate-float-slow absolute -right-8 -bottom-10 h-36 w-36 sm:h-44 sm:w-44 lg:right-8 lg:-bottom-8" />
+            {/* On a 280px-wide card the full-size decorations cross the content
+                column, so they shrink to corner accents below sm. */}
+            <RainbowPop className="animate-float-mid absolute -top-2 -left-2 h-16 w-16 opacity-90 sm:-top-6 sm:-left-8 sm:h-40 sm:w-40 lg:-top-4 lg:left-6" />
+            {/* hidden below sm: the CTA buttons go full-width there, so any
+                bottom-right decoration lands on top of "Find a store" */}
+            <ChocoCloud className="animate-float-slow absolute hidden sm:-right-6 sm:-bottom-10 sm:block sm:h-32 sm:w-32 lg:-right-4 lg:-bottom-10 lg:h-44 lg:w-44" />
             <FizzyRing
               className="animate-float-fast absolute top-[58%] left-[4%] hidden h-24 w-24 xl:block"
               style={{ animationDelay: "0.7s" }}
