@@ -8,7 +8,7 @@ features.
 
 ## Live Demo
 
-_Deployment pending — the Vercel URL will be added here once the project is deployed._
+https://candy-brand-homepage.vercel.app/
 
 ## GitHub
 
