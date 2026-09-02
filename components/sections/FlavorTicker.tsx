@@ -1,4 +1,4 @@
-import { Sparkle } from "@/components/art/decor";
+import { Sparkle, Star } from "@/components/art/decor";
 import { FLAVOR_TICKER } from "@/lib/data";
 
 function Row({ hidden = false }: { hidden?: boolean }) {
@@ -7,14 +7,22 @@ function Row({ hidden = false }: { hidden?: boolean }) {
       aria-hidden={hidden || undefined}
       className="flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14"
     >
-      {FLAVOR_TICKER.map((flavor) => (
-        <li key={flavor} className="flex shrink-0 items-center gap-10 sm:gap-14">
-          <span className="font-display text-xl font-semibold tracking-tight whitespace-nowrap text-white sm:text-2xl">
-            {flavor}
-          </span>
-          <Sparkle className="h-4 w-4 shrink-0 text-brand-200" aria-hidden="true" />
-        </li>
-      ))}
+      {FLAVOR_TICKER.map((flavor, index) => {
+        // Alternating separators give the strip a rhythm, so it reads as brand
+        // decoration rather than the same bullet repeated eight times.
+        const Mark = index % 2 === 0 ? Sparkle : Star;
+        return (
+          <li key={flavor} className="flex shrink-0 items-center gap-10 sm:gap-14">
+            <span className="font-display text-xl font-semibold tracking-tight whitespace-nowrap text-white sm:text-2xl">
+              {flavor}
+            </span>
+            <Mark
+              className={`shrink-0 ${index % 2 === 0 ? "h-4 w-4 text-brand-200" : "h-3.5 w-3.5 text-lemon-light"}`}
+              aria-hidden="true"
+            />
+          </li>
+        );
+      })}
     </ul>
   );
 }

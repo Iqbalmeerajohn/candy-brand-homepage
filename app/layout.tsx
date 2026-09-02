@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "CHOMPY — Little Bites of Happiness",
   description:
-    "A small candy studio making colorful, characterful treats with real fruit, real cocoa and no artificial colors. Meet the gummies, lollies, choco clouds and fizzy rings.",
+    "A little candy studio making colorful, characterful treats — with a friendly face in every wrapper. Meet the gummies, lollies, choco clouds and fizzy rings.",
   keywords: ["candy", "confectionery", "gummies", "lollipops", "chocolate", "CHOMPY"],
   authors: [{ name: "CHOMPY" }],
   openGraph: {

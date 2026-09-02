@@ -5,7 +5,7 @@ import { Blob, Sparkle, Star } from "@/components/art/decor";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 
-const TRUST = ["No artificial colors", "25+ flavors", "Free delivery over ₹499"];
+const TRUST = ["25+ flavors", "A face in every wrapper", "Made for happy moments"];
 
 /**
  * Server component on purpose: the first screen ships no JavaScript. The
@@ -40,7 +40,7 @@ export function Hero() {
           <div className="text-center lg:text-left">
             <p className="rise text-eyebrow inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-brand-600 shadow-[var(--shadow-soft)]">
               <Sparkle className="h-3.5 w-3.5" aria-hidden="true" />
-              Handcrafted in small batches
+              Big flavors, bigger smiles
             </p>
 
             <h1 className="rise text-hero mt-6 text-ink" style={{ animationDelay: "0.09s" }}>
@@ -70,7 +70,7 @@ export function Hero() {
               style={{ animationDelay: "0.18s" }}
             >
               Colorful little treats made to turn an ordinary afternoon into something worth
-              smiling about. Real fruit, real cocoa, and a friendly face in every wrapper.
+              smiling about. Every sweet gets its own flavor, its own color and its own face.
             </p>
 
             <div
@@ -106,11 +106,16 @@ export function Hero() {
           {/* Candy scene                                                 */}
           {/* ---------------------------------------------------------- */}
           <div className="rise relative mx-auto w-full max-w-[380px] sm:max-w-[460px] lg:max-w-[520px]" style={{ animationDelay: "0.2s" }}>
-            <div className="relative aspect-square">
+            <div className="group relative aspect-square">
               <Blob className="animate-spin-slow absolute inset-0 h-full w-full text-brand-100" />
               <Blob className="absolute inset-[9%] h-[82%] w-[82%] text-brand-200/70" />
 
-              <GummyBear className="animate-float-slow absolute inset-[15%] z-10 h-[70%] w-[70%] drop-shadow-[0_18px_28px_rgba(225,29,72,0.24)]" />
+              {/* The one interactive delight: hovering anywhere on the scene makes
+                  the bear tip. Float lives on the wrapper and the wiggle on the
+                  child, so the two transforms never fight over the same element. */}
+              <div className="animate-float-slow absolute inset-[15%] z-10">
+                <GummyBear className="h-full w-full origin-[50%_72%] drop-shadow-[0_18px_28px_rgba(225,29,72,0.24)] group-hover:animate-wiggle" />
+              </div>
 
               <RainbowPop
                 className="animate-float-mid absolute -top-[3%] right-[0%] z-20 h-[36%] w-[36%] sm:right-[-3%] drop-shadow-[0_14px_22px_rgba(168,85,247,0.28)]"

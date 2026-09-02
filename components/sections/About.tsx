@@ -49,14 +49,16 @@ export function About() {
               </div>
 
               {/* overlapping badge */}
-              <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2.5 rounded-full border border-brand-100 bg-white px-5 py-3 shadow-[var(--shadow-lift)] sm:-right-4 sm:bottom-6 sm:left-auto sm:translate-x-0">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-50 text-brand-600">
-                  <Heart className="h-4.5 w-4.5" aria-hidden="true" />
-                </span>
-                <span className="text-sm leading-tight font-extrabold text-ink">
-                  Small batch
-                  <span className="block text-xs font-bold text-ink-faint">since 2019</span>
-                </span>
+              <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 sm:-right-4 sm:bottom-6 sm:left-auto sm:translate-x-0">
+                <div className="animate-float-xs flex items-center gap-2.5 rounded-full border border-brand-100 bg-white px-5 py-3 shadow-[var(--shadow-lift)]">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-50 text-brand-600">
+                    <Heart className="h-4.5 w-4.5" aria-hidden="true" />
+                  </span>
+                  <span className="text-sm leading-tight font-extrabold text-ink">
+                    Sweetly crafted
+                    <span className="block text-xs font-bold text-ink-faint">for happy moments</span>
+                  </span>
+                </div>
               </div>
             </div>
           </Reveal>
@@ -80,13 +82,13 @@ export function About() {
 
             <Reveal delay={0.08}>
               <p className="mt-6 max-w-xl text-base text-ink-soft sm:text-lg">
-                CHOMPY started in a tiny kitchen with one stubborn idea: candy should taste like
-                the fruit on the label. So we make it in small batches, colour it with real
-                ingredients, and give every sweet a face worth smiling back at.
+                CHOMPY started with one stubborn idea: candy should have a personality. So every
+                sweet we make gets its own flavor, its own color, and a face worth smiling back
+                at.
               </p>
               <p className="mt-4 max-w-xl text-base text-ink-soft sm:text-lg">
-                Twenty-five flavors later, that has not changed. Everything we make is still
-                mixed, tasted and signed off by people who genuinely love the stuff.
+                Twenty-five flavors later, that has not changed. We are still a small team making
+                small things, for the small moments that deserve something sweet.
               </p>
             </Reveal>
 

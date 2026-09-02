@@ -8,7 +8,7 @@ export const BRAND = {
   name: "CHOMPY",
   tagline: "Little Bites of Happiness.",
   description:
-    "A small candy studio making colorful, characterful treats with real fruit, real cocoa and no artificial colors.",
+    "A little candy studio making colorful, characterful treats — with a friendly face in every wrapper.",
 } as const;
 
 /** Every flavour surface in the site resolves through this map, so a product's
@@ -33,7 +33,7 @@ export const PRODUCTS: Product[] = [
     id: "berry-bounce",
     name: "Berry Bounce Gummies",
     flavour: "Wild Strawberry",
-    description: "Springy little bears with real berry juice folded in. Chewy, bouncy, gone in seconds.",
+    description: "Springy little bears with a bright berry kick. Chewy, bouncy, gone in seconds.",
     price: "₹149",
     theme: "berry",
     Art: GummyBear,
@@ -42,7 +42,7 @@ export const PRODUCTS: Product[] = [
     id: "rainbow-pop",
     name: "Rainbow Pop Lollies",
     flavour: "Six-Flavor Swirl",
-    description: "One lolly, six flavors, spiralling all the way to the middle. Built to be savoured slowly.",
+    description: "One lolly, six flavors, spiralling all the way to the middle. Built to be savored slowly.",
     price: "₹99",
     theme: "grape",
     Art: RainbowPop,
@@ -71,7 +71,7 @@ export const FEATURES: Feature[] = [
   {
     id: "flavor",
     title: "Big Flavor",
-    description: "Real fruit and real cocoa, never a faint hint of them. Flavors you could name with your eyes shut.",
+    description: "Nothing shy about it. Flavors bold enough to name with your eyes shut.",
     theme: "berry",
     Icon: Candy,
   },
@@ -85,7 +85,7 @@ export const FEATURES: Feature[] = [
   {
     id: "quality",
     title: "Quality Ingredients",
-    description: "No artificial colors, no shortcuts. Every batch is small, tasted and signed off by hand.",
+    description: "Chosen with care and tasted more times than we will admit. Good enough, or it never makes the bag.",
     theme: "mint",
     Icon: Leaf,
   },
@@ -101,7 +101,7 @@ export const FEATURES: Feature[] = [
 export const STATS: Stat[] = [
   { value: "25+", label: "Flavors" },
   { value: "50k", label: "Happy snackers" },
-  { value: "0", label: "Artificial colors" },
+  { value: "4", label: "Candy characters" },
 ];
 
 /** Scrolling flavour strip between About and Products. */
@@ -116,16 +116,17 @@ export const FLAVOR_TICKER: string[] = [
   "Watermelon Chill",
 ];
 
-/** Placeholder profiles for the fictional brand. Real external URLs rather
- *  than `href="#"`, which would otherwise jump the reader back to the top. */
+/** CHOMPY is fictional, so these point at each platform's own home page.
+ *  They are real working links (unlike `href="#"`, which just jumps the reader
+ *  back to the top) without inventing a handle that may belong to somebody. */
 export const SOCIALS: SocialLink[] = [
-  { label: "Instagram", href: "https://instagram.com/chompy", Icon: Instagram },
-  { label: "TikTok", href: "https://tiktok.com/@chompy", Icon: TikTok },
-  { label: "Facebook", href: "https://facebook.com/chompy", Icon: Facebook },
+  { label: "Instagram", href: "https://www.instagram.com/", Icon: Instagram },
+  { label: "TikTok", href: "https://www.tiktok.com/", Icon: TikTok },
+  { label: "Facebook", href: "https://www.facebook.com/", Icon: Facebook },
 ];
 
 export const CONTACT = {
   email: "hello@chompy.candy",
   phone: "+91 98765 43210",
-  address: "14 Sugarplum Lane, Visakhapatnam, India",
+  address: "14 Sugarplum Lane, Candyville 560001",
 } as const;

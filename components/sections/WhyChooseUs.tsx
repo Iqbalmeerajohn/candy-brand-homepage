@@ -25,7 +25,7 @@ export function WhyChooseUs() {
           />
           <JellyBean
             fill="#f59e0b"
-            className="animate-float-slow absolute -right-8 -bottom-8 z-20 hidden h-24 w-24 rotate-12 lg:block"
+            className="animate-float-slow absolute -right-4 -bottom-8 z-20 hidden h-24 w-24 rotate-12 lg:block"
             style={{ animationDelay: "0.9s" }}
           />
 
