@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   CHOMPY — Design System
+   One brand hue (rose) on a tinted ground. Flavour accents are scoped to
+   product surfaces only and never touch headings, buttons or section grounds.
+   ========================================================================== */
+
+@theme {
+  /* --- Brand: rose ------------------------------------------------------ */
+  --color-brand-50: #fff1f2;
+  --color-brand-100: #ffe4e6;
+  --color-brand-200: #fecdd3;
+  --color-brand-300: #fda4af;
+  --color-brand-400: #fb7185;
+  --color-brand-500: #f43f5e;
+  --color-brand-600: #e11d48;
+  --color-brand-700: #be123c;
+  --color-brand-800: #9f1239;
+  --color-brand-900: #881337;
+
+  /* --- Ink: rose-biased neutrals ---------------------------------------- */
+  --color-ink: #43132a;
+  --color-ink-soft: #7c5062;
+  --color-ink-faint: #a98897;
+  --color-cream: #fffaf9;
+  --color-line: #fbd9de;
+
+  /* --- Flavour accents (product + feature surfaces only) ---------------- */
+  --color-grape: #a855f7;
+  --color-grape-ink: #6b21a8;
+  --color-grape-tint: #f6eaff;
+
+  --color-lemon: #f59e0b;
+  --color-lemon-ink: #a2560a;
+  --color-lemon-tint: #fff4dd;
+
+  --color-mint: #10b981;
+  --color-mint-ink: #05715a;
+  --color-mint-tint: #e0fbf1;
+
+  --color-razz: #38bdf8;
+  --color-razz-ink: #0369a1;
+  --color-razz-tint: #e2f4fe;
+
+  /* --- Type ------------------------------------------------------------- */
+  --font-display: var(--font-fredoka), "Trebuchet MS", system-ui, sans-serif;
+  --font-sans: var(--font-nunito), system-ui, -apple-system, sans-serif;
+
+  /* --- Shape ------------------------------------------------------------ */
+  --radius-card: 28px;
+  --radius-media: 24px;
+  --radius-soft: 18px;
+
+  /* --- Elevation: tinted with the brand hue, never pure black ----------- */
+  --shadow-soft: 0 2px 4px rgba(225, 29, 72, 0.04), 0 12px 32px -14px rgba(225, 29, 72, 0.18);
+  --shadow-lift: 0 8px 16px rgba(225, 29, 72, 0.08), 0 28px 52px -18px rgba(225, 29, 72, 0.3);
+  --shadow-pill: 0 2px 6px rgba(225, 29, 72, 0.18), 0 10px 24px -10px rgba(225, 29, 72, 0.45);
+
+  /* --- Motion ----------------------------------------------------------- */
+  --ease-candy: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  --animate-float-slow: float-y 7s var(--ease-candy) infinite alternate;
+  --animate-float-mid: float-y 5.5s var(--ease-candy) infinite alternate;
+  --animate-float-fast: float-y 4.5s var(--ease-candy) infinite alternate;
+  --animate-drift: drift 9s ease-in-out infinite alternate;
+  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
+  --animate-spin-slow: spin 22s linear infinite;
+  --animate-marquee: marquee 34s linear infinite;
+}
+
+@keyframes float-y {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+  to {
+    transform: translateY(-18px) rotate(6deg);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  to {
+    transform: translate3d(14px, -22px, 0) rotate(5deg);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  /* clears the floating navbar when jumping to an anchor */
+  scroll-padding-top: 104px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-brand-50);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* decorative candy sits outside the flow; never let it push the page sideways */
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Visible, on-brand focus ring for every interactive element */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-brand-600);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+::selection {
+  background-color: var(--color-brand-200);
+  color: var(--color-brand-900);
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+@utility text-hero {
+  font-size: clamp(2.75rem, 7.4vw, 5.25rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+
+@utility text-section {
+  font-size: clamp(2rem, 4.6vw, 3.35rem);
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+}
+
+@utility text-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Soft radial glow used behind hero + final CTA */
+@utility candy-glow {
+  background-image:
+    radial-gradient(42rem 26rem at 18% 12%, rgba(251, 113, 133, 0.22), transparent 62%),
+    radial-gradient(34rem 24rem at 86% 28%, rgba(168, 85, 247, 0.16), transparent 60%),
+    radial-gradient(30rem 22rem at 62% 96%, rgba(56, 189, 248, 0.14), transparent 62%);
+}
+
+/* ==========================================================================
+   Reduced motion — kill every non-essential animation, render final state
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
